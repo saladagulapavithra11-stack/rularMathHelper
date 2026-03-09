@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito", sans-serif;
+  
+  --color-app-bg: #F8F7FF;
+  --color-app-primary: #4F46E5;
+  --color-app-secondary: #06B6D4;
+  --color-app-success: #10B981;
+  --color-app-warning: #F59E0B;
+  --color-app-text-primary: #1E1B4B;
+  --color-app-text-secondary: #6B7280;
+  --color-app-border: #E5E7EB;
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-0.25rem); }
+    75% { transform: translateX(0.25rem); }
+  }
+  
+  --animate-shake: shake 0.2s ease-in-out 0s 2;
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg text-app-text-primary font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Custom scrollbar for the mobile frame */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
